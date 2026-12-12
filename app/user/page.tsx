@@ -10,7 +10,6 @@ async function getUser(): Promise<User | null> {
     const response = await axios.get<User>(
       "http://localhost:3000/api/v1/user/details"
     );
-    await new Promise(r=>setTimeout(r,5000));
     return response.data;
   } catch (error) {
     console.error("API Error:", error);
